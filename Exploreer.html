@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXPLOREER | Discover Your Future</title>
+<style>
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:Arial, sans-serif; background:#f7f3ec; color:#33271e; line-height:1.65; }
+header {
+  background:#2b1d16; color:#fff; padding:16px 6%;
+  display:flex; justify-content:space-between; align-items:center;
+  gap:18px; flex-wrap:wrap; position:sticky; top:0; z-index:1000;
+  box-shadow:0 4px 18px rgba(35,22,13,.18);
+}
+.logo { font-size:25px; font-weight:800; letter-spacing:2px; color:#e7c477; }
+nav { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+nav a {
+  color:#f8f1e5; text-decoration:none; font-size:13px; font-weight:700;
+  padding:9px 12px; border-radius:20px; transition:.2s;
+}
+nav a:hover, nav a.page-current { background:#d7b46a; color:#2b1d16; }
+section { padding:66px 8%; }
+h2 { color:#563b27; text-align:center; font-size:30px; margin-bottom:10px; }
+.subtitle { text-align:center; color:#82715e; margin:0 auto 34px; max-width:720px; }
+.hero {
+  background:linear-gradient(125deg,#2b1d16 0%,#68482d 58%,#b18a4c 100%);
+  color:white; text-align:center; padding:112px 8%; min-height:390px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+}
+.hero h1 { max-width:850px; font-size:clamp(32px,5vw,48px); line-height:1.15; margin-bottom:20px; letter-spacing:.5px; }
+.hero p { max-width:720px; color:#f4e9d5; font-size:17px; }
+.btn {
+  display:inline-block; background:#d7b46a; color:#2b1d16; padding:12px 23px;
+  border:0; border-radius:7px; text-decoration:none; cursor:pointer;
+  font-weight:800; margin-top:18px; transition:.2s;
+}
+.btn:hover { background:#f0d99f; transform:translateY(-2px); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:20px; }
+.card {
+  background:#fffdf9; padding:25px; border:1px solid #e9dfcf; border-radius:13px;
+  box-shadow:0 5px 18px rgba(57,39,22,.06); transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover { transform:translateY(-5px); box-shadow:0 10px 24px rgba(57,39,22,.12); border-color:#d7b46a; }
+.card h3 { color:#68482d; margin:10px 0; line-height:1.35; }
+.icon { font-size:36px; }
+.category { text-align:center; }
+.category .icon { font-size:40px; }
+#careers { background:#eee5d7; }
+.search-box {
+  width:100%; max-width:600px; display:block; margin:0 auto 20px; padding:14px;
+  border:1px solid #d8c8ad; border-radius:8px; font-size:15px; background:#fffdf9;
+}
+.filters { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+.filter-btn { padding:9px 15px; border:1px solid #8b6841; background:#fffdf9; color:#68482d; border-radius:20px; cursor:pointer; }
+.filter-btn.active,.filter-btn:hover { background:#68482d; color:white; }
+.career-card { display:flex; flex-direction:column; }
+.career-card p { flex-grow:1; }
+.career-card .btn { align-self:flex-start; font-size:13px; margin-top:15px; }
+.empty { text-align:center; grid-column:1/-1; padding:30px; }
+#assessment { background:#fffdf9; }
+.question { background:#f5efe5; padding:22px; margin:18px auto; max-width:750px; border-radius:10px; border:1px solid #e9dfcf; }
+.question h3 { margin-bottom:12px; color:#68482d; }
+.question label { display:block; padding:7px; cursor:pointer; }
+.question input { margin-right:9px; accent-color:#98713c; }
+#result { max-width:700px; margin:25px auto; padding:25px; background:#f1e4c9; border-radius:10px; display:none; text-align:center; }
+.guide-card { text-align:center; }
+.about { background:#eee5d7; }
+.about-content { max-width:850px; margin:auto; text-align:center; }
+.faq-item { background:#fffdf9; padding:18px; margin:12px auto; max-width:800px; border-radius:9px; cursor:pointer; border:1px solid #e9dfcf; }
+.faq-question { display:flex; justify-content:space-between; gap:15px; font-weight:bold; color:#68482d; }
+.faq-answer { display:none; padding-top:12px; color:#756653; }
+.faq-item.open .faq-answer { display:block; }
+#contact { background:#fffdf9; }
+.contact-form { max-width:600px; margin:auto; }
+.contact-form input,.contact-form textarea {
+  width:100%; padding:13px; margin:10px 0; border:1px solid #d8c8ad;
+  border-radius:7px; font-size:15px; font-family:Arial; background:#fff;
+}
+.contact-form textarea { min-height:120px; resize:vertical; }
+footer { display:none; }
+.category-card { position:relative; cursor:pointer; text-align:center; min-height:220px; overflow:hidden; }
+.category-card:focus-visible { outline:3px solid #c49b50; outline-offset:3px; }
+.category-card .btn { opacity:0; transform:translateY(8px); transition:.25s; pointer-events:none; }
+.category-card:hover .btn,.category-card:focus-within .btn { opacity:1; transform:translateY(0); pointer-events:auto; }
+.category-card:hover { border:1px solid #c49b50; }
+.category-card .icon { margin-bottom:5px; }
+.profession-dropdown {
+  display:none; width:100%; margin-top:16px; padding:14px;
+  background:#f5efe5; border:1px solid #e1d1b5; border-radius:9px;
+  text-align:left;
+}
+.category-card.expanded .profession-dropdown { display:block; }
+.profession-dropdown h4 { color:#68482d; margin-bottom:8px; }
+.profession-dropdown ul { padding-left:20px; color:#5e5143; }
+.profession-dropdown li { margin:7px 0; }
+.profession-link {
+  display:inline-block; border:0; background:transparent; color:#68482d;
+  font:inherit; text-align:left; padding:4px 7px; border-radius:5px;
+  cursor:pointer; text-decoration:underline; text-decoration-color:#c49b50;
+  text-underline-offset:3px;
+}
+.profession-link:hover, .profession-link:focus-visible {
+  background:#e8d8b8; color:#2b1d16; outline:2px solid #c49b50;
+}
+.profession-selected {
+  margin-top:12px; padding:10px 12px; border-radius:7px;
+  background:#fffdf9; border-left:4px solid #c49b50;
+  color:#5e5143; font-size:14px; display:none;
+}
+.profession-selected.visible { display:block; }
+
+.career-detail-panel {
+  max-width:1000px; margin:30px auto 0; padding:26px;
+  background:#fffdf9; border:1px solid #d8c8ad; border-radius:13px;
+  box-shadow:0 5px 18px rgba(57,39,22,.08);
+}
+.career-detail-panel h3,.career-detail-panel h4 { color:#68482d; margin:0 0 12px; }
+.career-detail-panel p { margin:8px 0; }
+.career-detail-panel .detail-label { font-weight:800; color:#68482d; }
+.category-card.selected-category { border:2px solid #c49b50; background:#fff8e9; }
+
+.category-card .btn { opacity:1; transform:none; pointer-events:auto; }
+section.page-section { display:none; }
+section.page-section.page-active { display:block; }
+section.hero.page-active { display:flex; }
+@media (hover:none) { .category-card .btn { opacity:1; transform:none; pointer-events:auto; } }
+
+.detail-category { color:#98734e; font-weight:800; letter-spacing:.04em; text-transform:uppercase; margin-top:22px; }
+.career-detail-page h2 { text-align:left; margin:8px 0 6px; font-size:32px; }
+.detail-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:24px 0; }
+.detail-item { padding:20px; background:#f7f0e5; border-left:4px solid #b18a60; border-radius:8px; }
+.detail-item h3 { margin:0 0 9px; color:#765638; font-size:17px; }
+.detail-item p { margin:0; line-height:1.7; white-space:pre-wrap; }
+.detail-note { margin:20px 0; color:#756653; font-size:13px; }
+@media(max-width:760px) {
+  header { justify-content:center; padding:14px 4%; }
+  nav { justify-content:center; gap:4px; }
+  nav a { font-size:12px; padding:8px 9px; }
+  .hero { min-height:360px; padding:85px 7%; }
+  h2 { font-size:25px; }
+  section { padding:48px 6%; }
+}
+
+
+/* ===== EXPLOREER visual refresh: elegant cream, espresso and champagne ===== */
+:root {
+  --ink: #2b211b;
+  --espresso: #2b1d16;
+  --coffee: #68482d;
+  --gold: #d7b46a;
+  --gold-light: #f4e6c5;
+  --paper: #fffdf8;
+  --muted: #786b5d;
+  --line: #e8ddca;
+}
+body {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(215,180,106,.12), transparent 25rem),
+    linear-gradient(180deg, #fbf8f1 0%, #f3ecdf 100%);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+header {
+  background: rgba(43,29,22,.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(244,230,197,.2);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.logo {
+  font-size: 27px;
+  letter-spacing: 2.5px;
+  text-shadow: 0 2px 16px rgba(215,180,106,.2);
+}
+nav { gap: 5px; }
+nav a {
+  border: 1px solid transparent;
+  letter-spacing: .2px;
+}
+nav a:hover, nav a.page-current {
+  background: linear-gradient(135deg, #f0d99f, #d7b46a);
+  box-shadow: 0 5px 16px rgba(215,180,106,.2);
+}
+section { padding-top: 78px; padding-bottom: 78px; }
+h2 {
+  color: var(--espresso);
+  font-size: clamp(26px, 3vw, 35px);
+  letter-spacing: -.7px;
+  margin-bottom: 14px;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 3px;
+  margin: 13px auto 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #b18a4c, #ead7a9);
+}
+.subtitle {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 470px;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(244,230,197,.2), transparent 15rem),
+    radial-gradient(circle at 12% 90%, rgba(215,180,106,.22), transparent 20rem),
+    linear-gradient(125deg, #21150f 0%, #503521 52%, #98713e 100%);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(244,230,197,.2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero::before {
+  width: 360px; height: 360px;
+  right: -105px; top: -145px;
+  box-shadow: 0 0 0 28px rgba(244,230,197,.035), 0 0 0 58px rgba(244,230,197,.025);
+}
+.hero::after {
+  width: 190px; height: 190px;
+  left: -80px; bottom: -105px;
+  box-shadow: 0 0 0 22px rgba(244,230,197,.04);
+}
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 5.5vw, 59px);
+  letter-spacing: 1px;
+  text-shadow: 0 4px 25px rgba(0,0,0,.22);
+}
+.hero p {
+  color: #f6eddd;
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.85;
+}
+.btn {
+  background: linear-gradient(135deg, #f0d99f, #d7b46a);
+  border-radius: 999px;
+  padding: 13px 25px;
+  box-shadow: 0 8px 20px rgba(35,22,13,.13);
+  letter-spacing: .15px;
+}
+.btn:hover {
+  background: linear-gradient(135deg, #faedca, #e5c77e);
+  box-shadow: 0 12px 25px rgba(35,22,13,.2);
+}
+.card {
+  position: relative;
+  background: linear-gradient(145deg, #fffefa, #fbf6eb);
+  border: 1px solid rgba(185,153,103,.25);
+  border-radius: 18px;
+  padding: 27px;
+  box-shadow: 0 8px 25px rgba(57,39,22,.055);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  left: 25px; right: 25px; top: 0;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, transparent, #d7b46a, transparent);
+  opacity: .75;
+}
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 17px 34px rgba(57,39,22,.12);
+  border-color: #d7b46a;
+}
+.card h3 { color: #503521; font-size: 19px; }
+.card p { color: #75695c; line-height: 1.75; }
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px; height: 58px;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #f7edda, #ead8b5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+#careers, .about {
+  background:
+    radial-gradient(circle at 95% 5%, rgba(215,180,106,.16), transparent 22rem),
+    #eee5d7;
+}
+.search-box {
+  max-width: 680px;
+  padding: 16px 20px 16px 48px;
+  border: 1px solid #ddceb4;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(57,39,22,.06);
+  background: #fffefa;
+  outline: none;
+}
+.search-box:focus {
+  border-color: #b18a4c;
+  box-shadow: 0 0 0 4px rgba(215,180,106,.2), 0 8px 24px rgba(57,39,22,.06);
+}
+.filters { gap: 9px; }
+.filter-btn {
+  padding: 10px 17px;
+  border: 1px solid #d3c1a2;
+  background: rgba(255,253,249,.85);
+  border-radius: 999px;
+  font-weight: 650;
+  transition: .2s ease;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: #503521;
+  border-color: #503521;
+  color: #fff9ed;
+  box-shadow: 0 5px 13px rgba(43,29,22,.14);
+}
+.category-card { min-height: 235px; }
+.category-card.selected-category {
+  border: 2px solid #b18a4c;
+  background: linear-gradient(145deg, #fffdf8, #fbf0d9);
+  box-shadow: 0 12px 25px rgba(57,39,22,.1);
+}
+.profession-dropdown {
+  background: #f8f0e2;
+  border: 1px solid #e5d4b5;
+  border-radius: 13px;
+}
+.profession-link { font-weight: 600; }
+.profession-selected {
+  background: #fffdf8;
+  border-left-color: #b18a4c;
+  border-radius: 9px;
+}
+.career-detail-panel {
+  background: linear-gradient(145deg, #fffefa, #fbf5e9);
+  border: 1px solid #e2d2b4;
+  border-radius: 20px;
+  box-shadow: 0 14px 35px rgba(57,39,22,.09);
+  padding: clamp(20px, 4vw, 34px);
+}
+.detail-item {
+  background: linear-gradient(145deg, #f8f1e5, #f1e5d0);
+  border-left: 4px solid #b18a4c;
+  border-radius: 12px;
+}
+.question {
+  background: linear-gradient(145deg, #fffefa, #f8f0e2);
+  border: 1px solid #e7d9c2;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(57,39,22,.045);
+}
+.question label {
+  border-radius: 9px;
+  transition: background .18s ease;
+}
+.question label:hover { background: rgba(215,180,106,.13); }
+.question input { accent-color: #8a6235; }
+#result {
+  background: linear-gradient(135deg, #f5e8c9, #fff8e9);
+  border: 1px solid #e2c98f;
+  box-shadow: 0 10px 25px rgba(57,39,22,.08);
+}
+.faq-item {
+  border: 1px solid #e7dac5;
+  border-radius: 13px;
+  box-shadow: 0 5px 16px rgba(57,39,22,.035);
+  transition: .2s ease;
+}
+.faq-item:hover, .faq-item.open {
+  border-color: #c5a66e;
+  box-shadow: 0 8px 20px rgba(57,39,22,.08);
+}
+.contact-form input, .contact-form textarea {
+  border: 1px solid #e0d2bb;
+  border-radius: 12px;
+  padding: 15px 16px;
+  background: #fffefa;
+  transition: .2s ease;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+  outline: none;
+  border-color: #b18a4c;
+  box-shadow: 0 0 0 4px rgba(215,180,106,.18);
+}
+#contact { background: #fffdf8; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(177,138,76,.55);
+  outline-offset: 3px;
+}
+.empty {
+  color: #75695c;
+  background: rgba(255,253,249,.7);
+  border: 1px dashed #cdb990;
+  border-radius: 15px;
+}
+@media(max-width:760px) {
+  header { gap: 10px; }
+  .logo { font-size: 24px; }
+  nav { gap: 3px; }
+  nav a { border-radius: 999px; }
+  section { padding: 52px 6%; }
+  .hero { min-height: 410px; }
+  .card { padding: 23px; }
+  .filters { padding: 0 2px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EXPLOREER.</div>
+ <nav>
+  <a href="#home">Home</a><a href="#categories">Categories</a>
+  <a href="#assessment">Assessment</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+ </nav>
+</header>
+<section class="hero page-section" id="home">
+ <h1>YOUR FUTURE STARTS WITH EXPLORATION.</h1>
+ <p>Still wondering what career path to take? Discover your interests, recognize your strengths, and explore opportunities that match your goals. Every great future begins with a choice.</p>
+ <a href="#categories" class="btn">Discover Career Categories</a>
+</section>
+<section id="homeIntro" class="page-section">
+ <h2>What Do You Want to Become?</h2><p class="subtitle">Your interests today can help shape your future tomorrow.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">🔍</div><h3>Explore</h3><p>Discover different professions and understand what each career offers.</p></div>
+  <div class="card"><div class="icon">💡</div><h3>Discover</h3><p>Identify your interests, abilities, strengths, and skills.</p></div>
+  <div class="card"><div class="icon">🎯</div><h3>Decide</h3><p>Learn about possible career paths and make informed decisions.</p></div>
+ </div>
+</section>
+<section id="categories" class="page-section">
+  <h2>Explore 20 Major Career Categories</h2>
+  <p class="subtitle">Choose a field to explore what it involves and the opportunities it may offer.</p>
+  <input class="search-box" id="careerSearch" type="search" placeholder="Search career categories or professions..." aria-label="Search career categories or professions">
+  <div class="filters" id="careerFilters" aria-label="Filter career categories">
+    <button type="button" class="filter-btn active" data-filter="All">All</button>
+    <button type="button" class="filter-btn" data-filter="Business">Business</button>
+    <button type="button" class="filter-btn" data-filter="Creative">Creative</button>
+    <button type="button" class="filter-btn" data-filter="Education">Education</button>
+    <button type="button" class="filter-btn" data-filter="Health">Health</button>
+    <button type="button" class="filter-btn" data-filter="Science & Technology">Science &amp; Technology</button>
+    <button type="button" class="filter-btn" data-filter="Public Service">Public Service</button>
+    <button type="button" class="filter-btn" data-filter="Other">Other</button>
+  </div>
+  <p id="careerResultsMessage" class="subtitle" aria-live="polite"></p>
+  <div class="grid" id="categoryGrid"></div>
+   <div id="careerDetailPanel" class="career-detail-panel" aria-live="polite" hidden></div>
+</section>
+<section id="careerDetailPage" class="page-section">
+  <div class="career-detail-panel career-detail-page" aria-live="polite"></div>
+</section>
+<section id="assessment" class="page-section">
+ <h2>Discover Your Career Interests</h2><p class="subtitle">Answer five questions and explore possible career fields.</p>
+ <form id="careerQuiz">
+  <div class="question"><h3>1. What activity do you enjoy most?</h3>
+   <label><input type="radio" name="q1" value="Arts" required> Drawing, designing, and creating</label>
+   <label><input type="radio" name="q1" value="Science"> Researching and experimenting</label>
+   <label><input type="radio" name="q1" value="Education"> Teaching and helping others</label>
+   <label><input type="radio" name="q1" value="Business"> Planning and managing projects</label>
+   <label><input type="radio" name="q1" value="Technology"> Using computers and technology</label>
+  </div>
+  <div class="question"><h3>2. What is your strongest skill?</h3>
+   <label><input type="radio" name="q2" value="Arts" required> Creativity</label>
+   <label><input type="radio" name="q2" value="Science"> Critical thinking</label>
+   <label><input type="radio" name="q2" value="Education"> Communication</label>
+   <label><input type="radio" name="q2" value="Business"> Leadership</label>
+   <label><input type="radio" name="q2" value="Technology"> Problem-solving</label>
+  </div>
+  <div class="question"><h3>3. What environment do you prefer?</h3>
+   <label><input type="radio" name="q3" value="Arts" required> A creative studio</label>
+   <label><input type="radio" name="q3" value="Science"> A laboratory or research center</label>
+   <label><input type="radio" name="q3" value="Education"> A school or community</label>
+   <label><input type="radio" name="q3" value="Business"> An office or business setting</label>
+   <label><input type="radio" name="q3" value="Technology"> A technology workspace</label>
+  </div>
+  <div class="question"><h3>4. What motivates you?</h3>
+   <label><input type="radio" name="q4" value="Arts" required> Expressing my ideas</label>
+   <label><input type="radio" name="q4" value="Science"> Discovering new things</label>
+   <label><input type="radio" name="q4" value="Education"> Making a difference in people's lives</label>
+   <label><input type="radio" name="q4" value="Business"> Building something successful</label>
+   <label><input type="radio" name="q4" value="Technology"> Creating useful digital solutions</label>
+  </div>
+  <div class="question"><h3>5. What would you like to achieve?</h3>
+   <label><input type="radio" name="q5" value="Arts" required> Create meaningful designs and projects</label>
+   <label><input type="radio" name="q5" value="Science"> Contribute to scientific discoveries</label>
+   <label><input type="radio" name="q5" value="Education"> Help people learn and grow</label>
+   <label><input type="radio" name="q5" value="Business"> Manage or establish a business</label>
+   <label><input type="radio" name="q5" value="Technology"> Develop new technologies</label>
+  </div>
+  <center><button type="submit" class="btn">Discover My Results</button>
+  <button type="reset" class="btn" onclick="clearResult()">Retake Assessment</button></center>
+ </form>
+ <div id="result"></div>
+</section>
+<section id="guides" class="page-section">
+ <h2>Prepare for Your Future</h2><p class="subtitle">Small steps today can lead to greater opportunities tomorrow.</p>
+ <div class="grid">
+  <div class="card guide-card"><div class="icon">🎓</div><h3>Choose the Right Course</h3><p>Research college programs and educational paths related to your career interests.</p></div>
+  <div class="card guide-card"><div class="icon">💪</div><h3>Develop Your Skills</h3><p>Practice communication, teamwork, critical thinking, and other important abilities.</p></div>
+  <div class="card guide-card"><div class="icon">📖</div><h3>Keep Learning</h3><p>Read, explore educational resources, and learn about different industries.</p></div>
+  <div class="card guide-card"><div class="icon">🌟</div><h3>Set Your Goals</h3><p>Create realistic goals that can guide you toward your desired future.</p></div>
+ </div>
+</section>
+<section class="about page-section" id="about">
+ <h2>Why Choose EXPLOREER?</h2><div class="about-content">
+  <p>Choosing a career is an important decision, especially for students who are still discovering their interests and abilities. Exploreer provides an accessible platform where students can learn about different professions, explore career opportunities, and understand the educational requirements for their chosen paths.</p><br>
+  <p>Our goal is to help students become more aware of their options and feel more confident when planning their future. Remember, your career journey does not have to begin with a perfect answer. It begins with curiosity and exploration.</p>
+ </div>
+</section>
+<section id="faq" class="page-section">
+ <h2>Frequently Asked Questions</h2><p class="subtitle">Learn more about choosing and exploring careers.</p>
+ <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-question">1. Why is career exploration important? <span>+</span></div><div class="faq-answer">It helps students understand their interests, strengths, and available career opportunities before making educational and career decisions.</div></div>
+ <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-question">2. How do I choose the right career? <span>+</span></div><div class="faq-answer">Consider your interests, skills, values, and educational goals. Research different professions before making a decision.</div></div>
+ <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-question">3. Can my career interests change? <span>+</span></div><div class="faq-answer">Yes! Your interests and goals can develop as you gain new experiences and discover different opportunities.</div></div>
+ <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-question">4. Is the career assessment a final decision? <span>+</span></div><div class="faq-answer">No. The assessment only provides general career suggestions. You should also research and consider your personal goals.</div></div>
+ <div class="faq-item" onclick="toggleFAQ(this)"><div class="faq-question">5. Can students use Exploreer? <span>+</span></div><div class="faq-answer">Yes! Exploreer is designed to help students discover different career paths and educational opportunities.</div></div>
+</section>
+<section id="contact" class="page-section">
+ <h2>Contact Us</h2><p class="subtitle">We would love to hear your questions and suggestions.</p>
+ <form class="contact-form" id="contactForm">
+  <input type="hidden" name="access_key" value="5123bcc9-d426-48fe-8ffb-c9a72cdf2943">
+  <input type="text" name="name" placeholder="Enter your name" required>
+  <input type="email" name="email" placeholder="Enter your email" required>
+  <textarea name="message" placeholder="Write your message here..." required></textarea>
+  <input type="hidden" name="subject" value="New message from EXPLOREER Contact Us">
+  <button type="submit" class="btn" id="contactSubmitBtn">Submit Message</button>
+ </form>
+ <p id="contactStatus" role="status" aria-live="polite" style="text-align:center;margin-top:12px;"></p>
+</section>
+<footer>
+ <h2 style="color:white;">EXPLOREER.</h2><p>Explore Your Interests. Discover Your Future.</p>
+ <div><a href="#home">Home</a><a href="#assessment">Assessment</a><a href="#about">About</a></div>
+ <p>© 2026 EXPLOREER. All Rights Reserved.</p><p>Helping students discover possibilities and plan their future.</p>
+</footer>
+<script>
+const careers = [
+  {name:"Agriculture and Natural Resources",icon:"🌾",description:"Focuses on growing food, caring for animals, forestry, and managing natural resources.",jobs:["Agriculturist","Animal Scientist","Forester","Fisheries Technician","Agricultural Engineer"]},
+  {name:"Architecture and Construction",icon:"🏗️",description:"Involves planning, designing, building, and maintaining homes, buildings, and infrastructure.",jobs:["Architect","Civil Engineering Technician","Construction Manager","Quantity Surveyor","Building Inspector"]},
+  {name:"Arts, Design, and Entertainment",icon:"🎨",description:"Centers on creative work such as visual art, design, performance, and entertainment.",jobs:["Graphic Designer","Animator","Illustrator","Interior Designer","Musician","Actor"]},
+  {name:"Business and Finance",icon:"💼",description:"Covers managing organizations, money, investments, accounting, and business operations.",jobs:["Accountant","Financial Analyst","Business Manager","Entrepreneur","Auditor","Bank Officer"]},
+  {name:"Education and Training",icon:"📚",description:"Focuses on teaching, developing learning materials, and helping people build knowledge and skills.",jobs:["Teacher","Professor","School Principal","Guidance Counselor","Training Specialist","Special Education Teacher"]},
+  {name:"Engineering",icon:"⚙️",description:"Uses mathematics and science to design, improve, and maintain systems, machines, and structures.",jobs:["Mechanical Engineer","Electrical Engineer","Civil Engineer","Chemical Engineer","Electronics Engineer","Aerospace Engineer"]},
+  {name:"Healthcare and Wellness",icon:"🩺",description:"Supports people's health through prevention, care, treatment, rehabilitation, and wellness services.",jobs:["Doctor","Nurse","Pharmacist","Dentist","Medical Technologist","Physical Therapist","Midwife","Radiologic Technologist"]},
+  {name:"Hospitality and Tourism",icon:"🏨",description:"Involves travel, lodging, food services, events, and creating positive guest experiences.",jobs:["Hotel Manager","Chef","Tour Guide","Flight Attendant","Travel Agent","Event Coordinator"]},
+  {name:"Information Technology",icon:"💻",description:"Works with computers, software, networks, data, and digital systems.",jobs:["Software Developer","Web Developer","Cybersecurity Analyst","IT Support Specialist","Data Analyst","Network Administrator"]},
+  {name:"Law and Public Safety",icon:"⚖️",description:"Focuses on legal services, public protection, emergency response, and community safety.",jobs:["Lawyer","Police Officer","Firefighter","Paralegal","Fire Safety Officer","Emergency Dispatcher"]},
+  {name:"Manufacturing and Production",icon:"🏭",description:"Turns materials into products through production processes, equipment, and quality control.",jobs:["Production Manager","Quality Control Inspector","Industrial Technician","Machinist","Food Production Supervisor"]},
+  {name:"Marketing and Communications",icon:"📢",description:"Shares information and promotes ideas, products, and services to different audiences.",jobs:["Marketing Manager","Public Relations Specialist","Market Researcher","Advertising Specialist","Communications Officer"]},
+  {name:"Media and Journalism",icon:"📰",description:"Creates and shares news, stories, and information through print, broadcast, and digital media.",jobs:["Journalist","News Reporter","Editor","Broadcast Presenter","Video Producer","Photojournalist"]},
+  {name:"Science and Research",icon:"🔬",description:"Studies questions about the natural and physical world through observation, testing, and research.",jobs:["Biologist","Chemist","Physicist","Microbiologist","Research Scientist","Laboratory Technician"]},
+  {name:"Social and Community Services",icon:"🤝",description:"Supports individuals, families, and communities through guidance, outreach, and social programs.",jobs:["Social Worker","Psychologist","Community Development Officer","Family Counselor","Youth Worker","Community Health Worker"]},
+  {name:"Transportation and Logistics",icon:"🚚",description:"Moves people and goods and coordinates delivery, storage, and supply chains.",jobs:["Pilot","Ship Captain","Logistics Coordinator","Supply Chain Analyst","Truck Driver","Air Traffic Controller"]},
+  {name:"Government and Public Administration",icon:"🏛️",description:"Helps public institutions serve communities and manage public programs and services.",jobs:["Public Administrator","Policy Analyst","Diplomat","Government Officer","City Planner","Legislative Staff"]},
+  {name:"Retail and Sales",icon:"🛍️",description:"Connects customers with products and services through stores, sales, and customer support.",jobs:["Sales Associate","Retail Manager","Merchandiser","Customer Service Representative","Store Supervisor"]},
+  {name:"Skilled Trades and Technical Services",icon:"🛠️",description:"Uses practical technical skills to install, repair, build, and maintain equipment and systems.",jobs:["Electrician","Plumber","Welder","Automotive Technician","Carpenter","HVAC Technician"]},
+  {name:"Environment and Sustainability",icon:"🌱",description:"Works to protect ecosystems, reduce environmental impact, and support sustainable practices.",jobs:["Environmental Scientist","Environmental Engineer","Conservation Officer","Sustainability Specialist","Wildlife Biologist","Environmental Planner"]}
+];
+
+const excelCareerData = [{"category": "Arts, Design, and Entertainment", "jobDescription": "Graphic Designer: Creates logos, posters, promotional materials, and visual layouts for brands and companies.", "career": "Graphic Designer, Brand Identity Designer, Layout Artist, Art Director", "strands": "TechPro Track: Creative Arts and Design Technologies; Academic Track: Arts, Social Sciences, and Humanities (Formerly Arts & Design / TVL-ICT)", "course": "BA in Multimedia Arts (BMMA), BFA major in Visual Communication or Advertising Arts"}, {"category": "Arts, Design, and Entertainment", "jobDescription": "Animator: Produces moving graphics, characters, and visual effects (2D/3D) for cartoons, films, and video games.", "career": "2D/3D Animator, Storyboard Artist, Motion Graphics Artist, Character Rigger", "strands": "TechPro Track: Creative Arts and Design Technologies or ICT (Formerly Arts & Design / TVL-ICT)", "course": "BA in Multimedia Arts (BMMA), BS in Entertainment and Multimedia Computing (BSEMC)"}, {"category": "Arts, Design, and Entertainment", "jobDescription": "Illustrator: Draws and paints original artworks for books, comics, video games, and digital platforms.", "career": "Book Illustrator, Concept Artist, Comic/Manga Artist, Editorial Illustrator", "strands": "Academic Track: Arts, Social Sciences, and Humanities; TechPro Track: Creative Arts and Design Technologies (Formerly Arts & Design)", "course": "Bachelor of Fine Arts (BFA) major in Painting or Visual Communication"}, {"category": "Arts, Design, and Entertainment", "jobDescription": "Interior Designer: Plans and designs indoor residential, office, and commercial spaces to make them functional, safe, and visually appealing.", "career": "Licensed Interior Designer, Space Planner, Furniture Designer, Set Designer", "strands": "Academic Track: STEM or Arts, Social Sciences, and Humanities (Formerly STEM / Arts & Design)", "course": "BS in Interior Design (requires a PRC board exam)"}, {"category": "Arts, Design, and Entertainment", "jobDescription": "Musician: Plays instruments, sings, composes, or produces music for live performances, albums, and media.", "career": "Recording Artist, Session Musician, Music Producer, Composer, Sound Engineer", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly Arts & Design)", "course": "Bachelor of Music (BM) major in Performance, Composition, or Music Production"}, {"category": "Arts, Design, and Entertainment", "jobDescription": "Actor: Portrays characters in theater, films, television series, and commercials using voice, movement, and emotion.", "career": "Film/TV Actor, Theater Performer, Voice Actor, Commercial Model", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly Arts & Design / HUMSS)", "course": "BA in Theater Arts, BA in Performing Arts, BA in Film"}, {"category": "Arts, Design, and Entertainment", "jobDescription": "Filmmaker / Director: Oversees the production of films, music videos, and commercials from scriptwriting and filming to final editing.", "career": "Film Director, Cinematographer, Video Editor, Screenwriter, Producer", "strands": "Academic Track: Arts, Social Sciences, and Humanities; TechPro Track: Creative Arts and Design Technologies (Formerly Arts & Design / HUMSS)", "course": "BA in Film, BA in Communication, BA in Broadcasting"}, {"category": "Arts, Design, and Entertainment", "jobDescription": "Fashion Designer: Designs clothing, footwear, and accessories for everyday wear, runway shows, or stage costumes.", "career": "Fashion Designer, Costume Designer, Fashion Stylist, Merchandiser", "strands": "TechPro Track: Creative Arts and Design Technologies or Artisanry and Creative Enterprise (Formerly Arts & Design / TVL-HE)", "course": "BA in Fashion Design and Merchandising, BS in Clothing Technology"}, {"category": "Arts, Design, and Entertainment", "jobDescription": "Photographer: Captures and edits professional photos for events, magazines, products, and advertisements.", "career": "Commercial Photographer, Photojournalist, Event Photographer, Photo Editor", "strands": "TechPro Track: Creative Arts and Design Technologies; Academic Track: Arts, Social Sciences, and Humanities (Formerly Arts & Design)", "course": "AB in Photography, BA in Multimedia Arts (BMMA)"}, {"category": "Skilled Trades and Technical Services", "jobDescription": "Electrician: Installs, maintains, and repairs electrical wiring, circuits, outlets, and power systems in residential, commercial, and industrial buildings.", "career": "Master Electrician, Industrial Electrician, Electrical Technician, Lineman", "strands": "TechPro Track: Construction and Building Technologies or Industrial Technologies (Formerly TVL-IA: EIM)", "course": "College: BS in Electrical Engineering, BS in Industrial Technology; TESDA: Electrical Installation and Maintenance (EIM) NC II / NC III"}, {"category": "Skilled Trades and Technical Services", "jobDescription": "Plumber: Installs, repairs, and maintains piping systems, water supply lines, drainage, and plumbing fixtures in buildings.", "career": "Master Plumber, Pipefitter, Sanitary Technician, Plumbing Contractor", "strands": "TechPro Track: Construction and Building Technologies (Formerly TVL-IA: Plumbing)", "course": "College: BS in Sanitary Engineering, BS in Civil Engineering; TESDA: Plumbing NC II / NC III (required for PRC Master Plumber exam)"}, {"category": "Skilled Trades and Technical Services", "jobDescription": "Welder: Joins, cuts, and fabricates metal parts and structures using heat, gas, or electric arc welding equipment for construction and manufacturing.", "career": "Shielded Metal Arc Welder (SMAW), Pipe Welder, Metal Fabricator, Underwater Welder", "strands": "TechPro Track: Industrial Technologies or Construction and Building Technologies (Formerly TVL-IA: Welding)", "course": "College: BS in Mechanical Engineering, BS in Metallurgical Engineering; TESDA: SMAW NC I-IV, GMAW / GTAW NC II"}, {"category": "Skilled Trades and Technical Services", "jobDescription": "Automotive Technician: Inspects, diagnoses, repairs, and maintains engines, brakes, transmissions, and electrical systems in cars and vehicles.", "career": "Automotive Mechanic, Auto Electrician, Service Advisor, Heavy Equipment Technician", "strands": "TechPro Track: Automotive and Small Engine Technologies (Formerly TVL-IA: Automotive Servicing)", "course": "College: BS in Automotive Engineering, BS in Mechanical Engineering; TESDA: Automotive Servicing NC I-IV"}, {"category": "Skilled Trades and Technical Services", "jobDescription": "Carpenter: Measures, cuts, shapes, and installs wood and building materials to construct frameworks, roofs, walls, cabinets, and furniture.", "career": "Finish Carpenter, Rough Carpenter, Cabinetmaker, Construction Foreman", "strands": "TechPro Track: Construction and Building Technologies (Formerly TVL-IA: Carpentry)", "course": "College: BS in Civil Engineering, BS in Architecture, BS in Industrial Technology; TESDA: Carpentry NC II / NC III"}, {"category": "Skilled Trades and Technical Services", "jobDescription": "HVAC Technician: Installs, cleans, troubleshoots, and repairs heating, ventilation, air conditioning, and refrigeration systems.", "career": "HVAC Mechanic, Refrigeration Technician, Aircon Installer, Building Maintenance Tech", "strands": "TechPro Track: Construction and Building Technologies or Industrial Technologies (Formerly TVL-IA: RAC Servicing)", "course": "College: BS in Mechanical Engineering, BS in Industrial Technology; TESDA: RAC Servicing (DomRAC / Commercial) NC II / NC III"}, {"category": "Agriculture and Natural Resources", "jobDescription": "Agriculturist: Studies soil health, crop production, and sustainable farming techniques to improve food yield and quality.", "career": "Licensed Agriculturist, Agronomist, Crop Specialist, Farm Manager, Soil Scientist", "strands": "TechPro Track: Agri-Fishery and Food Security; Academic Track: STEM (Formerly TVL-AFA / STEM)", "course": "College: BS in Agriculture (requires a PRC board exam); TESDA: Agricultural Crops Production NC II / NC III"}, {"category": "Agriculture and Natural Resources", "jobDescription": "Animal Scientist: Researches animal nutrition, breeding, genetics, and health to optimize livestock and poultry production.", "career": "Animal Nutritionist, Livestock Specialist, Poultry Farm Manager, Veterinary Researcher", "strands": "TechPro Track: Agri-Fishery and Food Security; Academic Track: STEM (Formerly TVL-AFA / STEM)", "course": "College: BS in Agriculture (Animal Science), Doctor of Veterinary Medicine (DVM); TESDA: Animal Production NC II"}, {"category": "Agriculture and Natural Resources", "jobDescription": "Forester: Manages, protects, and conserves forests, wildlife habitats, and timber resources for ecological balance and sustainable use.", "career": "Licensed Forester, Forest Ranger, Conservation Officer, Environmental Planner", "strands": "Academic Track: STEM; TechPro Track: Agri-Fishery and Food Security (Formerly STEM / TVL-AFA)", "course": "College: BS in Forestry (requires a PRC board exam), BS in Environmental Science"}, {"category": "Agriculture and Natural Resources", "jobDescription": "Fisheries Technician: Monitors aquatic environments, manages fish farms, and assists in breeding and harvesting fish and marine resources.", "career": "Fisheries Technologist, Aquaculture Specialist, Hatchery Manager, Marine Conservationist", "strands": "TechPro Track: Agri-Fishery and Food Security; Academic Track: STEM (Formerly TVL-AFA / STEM)", "course": "College: BS in Fisheries (requires a PRC board exam), BS in Marine Biology; TESDA: Aquaculture NC II"}, {"category": "Agriculture and Natural Resources", "jobDescription": "Agricultural Engineer: Designs, develops, and maintains farm machinery, irrigation systems, and food processing facilities to modernize agriculture.", "career": "Licensed Agricultural and Biosystems Engineer, Irrigation Engineer, Farm Equipment Designer", "strands": "Academic Track: STEM; TechPro Track: Agri-Fishery and Food Security (Formerly STEM)", "course": "College: BS in Agricultural and Biosystems Engineering (requires a PRC board exam)"}, {"category": "Architecture and Construction", "jobDescription": "Architect: Designs, plans, and oversees the aesthetic and structural development of residential, commercial, and public buildings.", "career": "Licensed Architect, Landscape Architect, Urban Planner, Design Consultant", "strands": "Academic Track: STEM or Arts, Social Sciences, and Humanities (Formerly STEM / Arts & Design)", "course": "College: BS in Architecture (requires a PRC board exam)"}, {"category": "Architecture and Construction", "jobDescription": "Civil Engineering Technician: Assists civil engineers in site surveying, drafting blueprints, testing construction materials, and supervising infrastructure builds.", "career": "CAD Drafter, Materials Testing Technician, Site Surveyor, Structural Detailer", "strands": "Academic Track: STEM; TechPro Track: Construction and Building Technologies (Formerly STEM / TVL-IA)", "course": "College: BS in Civil Engineering, Associate in Civil Engineering Technology; TESDA: Technical Drafting NC II"}, {"category": "Architecture and Construction", "jobDescription": "Construction Manager: Plans, budgets, coordinates, and supervises construction projects from start to finish to ensure safety, quality, and timely completion.", "career": "Project Manager, Site Engineer, Construction Superintendent, General Contractor", "strands": "Academic Track: STEM; TechPro Track: Construction and Building Technologies (Formerly STEM / TVL-IA)", "course": "College: BS in Civil Engineering, BS in Construction Engineering and Management"}, {"category": "Architecture and Construction", "jobDescription": "Quantity Surveyor: Estimates project costs, prepares budgets, manages contracts, and tracks material and labor expenses throughout a build.", "career": "Cost Estimator, Procurement Officer, Contract Administrator, Commercial Manager", "strands": "Academic Track: STEM or Business and Entrepreneurship (Formerly STEM / ABM)", "course": "College: BS in Civil Engineering, BS in Quantity Surveying, BS in Construction Management"}, {"category": "Architecture and Construction", "jobDescription": "Building Inspector: Examines structures during and after construction to verify compliance with building codes, zoning laws, and safety standards.", "career": "Structural Inspector, Safety Officer, Quality Assurance/Quality Control (QA/QC) Engineer", "strands": "Academic Track: STEM; TechPro Track: Construction and Building Technologies (Formerly STEM / TVL-IA)", "course": "College: BS in Civil Engineering, BS in Architecture; TESDA: Construction Occupational Safety and Health (COSH)"}, {"category": "Business and Finance", "jobDescription": "Accountant: Prepares, examines, and maintains financial records, tax filings, and budgets to ensure accuracy and legal compliance.", "career": "Certified Public Accountant (CPA), Tax Accountant, Bookkeeper, Payroll Specialist", "strands": "Academic Track: Business and Entrepreneurship (Formerly ABM)", "course": "College: BS in Accountancy (requires a PRC board exam), BS in Accounting Information System; TESDA: Bookkeeping NC III"}, {"category": "Business and Finance", "jobDescription": "Financial Analyst: Evaluates financial data, market trends, and investment opportunities to guide corporate spending and profitability decisions.", "career": "Investment Analyst, Corporate Finance Analyst, Risk Analyst, Portfolio Manager", "strands": "Academic Track: Business and Entrepreneurship or STEM (Formerly ABM / STEM)", "course": "College: BSBA (Financial Management), BS in Economics, BS in Applied Mathematics"}, {"category": "Business and Finance", "jobDescription": "Business Manager: Oversees daily company operations, supervises staff, and implements strategies to meet organizational goals.", "career": "Operations Manager, General Manager, Human Resources Manager, Project Coordinator", "strands": "Academic Track: Business and Entrepreneurship (Formerly ABM)", "course": "College: BSBA (Operations Management or Human Resource Management), BS in Management"}, {"category": "Business and Finance", "jobDescription": "Entrepreneur: Identifies market needs, launches new business ventures, and manages financial risks to grow a profitable enterprise.", "career": "Business Owner, Startup Founder, Franchisee, E-Commerce Seller", "strands": "Academic Track: Business and Entrepreneurship; TechPro Track: Artisanry and Creative Enterprise (Formerly ABM / TVL)", "course": "College: BS in Entrepreneurship, BSBA (Marketing Management)"}, {"category": "Business and Finance", "jobDescription": "Auditor: Reviews financial statements, internal controls, and operational processes to detect errors, fraud, or compliance issues.", "career": "Internal Auditor, External Auditor, Forensic Accountant, Compliance Officer", "strands": "Academic Track: Business and Entrepreneurship (Formerly ABM)", "course": "College: BS in Accountancy (requires a PRC board exam), BS in Internal Auditing"}, {"category": "Business and Finance", "jobDescription": "Bank Officer: Manages customer accounts, evaluates loan applications, oversees branch transactions, and promotes banking services.", "career": "Branch Manager, Loan Officer, Credit Analyst, Relationship Manager", "strands": "Academic Track: Business and Entrepreneurship (Formerly ABM)", "course": "College: BSBA (Financial Management or Banking and Finance), BS in Economics"}, {"category": "Education and Training", "jobDescription": "Teacher: Plans lessons, delivers classroom instruction, and evaluates student learning in preschool, elementary, or high school.", "career": "Licensed Professional Teacher (LPT), Preschool Teacher, Elementary Teacher, High School Teacher", "strands": "Academic Track: Arts, Social Sciences, and Humanities or STEM (Formerly HUMSS / STEM)", "course": "College: Bachelor of Elementary Education (BEEd), Bachelor of Secondary Education (BSEd), Early Childhood Education (requires PRC LET)"}, {"category": "Education and Training", "jobDescription": "Professor: Teaches specialized college or graduate courses, conducts academic research, and mentors university students.", "career": "College Instructor, Assistant Professor, Associate Professor, University Researcher", "strands": "Academic Track: Arts, Social Sciences, and Humanities, STEM, or Business and Entrepreneurship", "course": "College & Graduate: Any 4-year Bachelor's degree + Master's Degree or Doctorate (PhD)"}, {"category": "Education and Training", "jobDescription": "School Principal: Manages daily school operations, supervises teachers and staff, enforces academic policies, and oversees student discipline.", "career": "School Principal, School Director, Academic Coordinator, Head Teacher", "strands": "Academic Track: Arts, Social Sciences, and Humanities or Business and Entrepreneurship (Formerly HUMSS / ABM)", "course": "College & Graduate: BEEd / BSEd + Master of Arts in Education (MAEd) major in Educational Management (requires NQESH)"}, {"category": "Education and Training", "jobDescription": "Guidance Counselor: Supports students' mental health, personal development, academic planning, and career choices through counseling.", "career": "Registered Guidance Counselor (RGC), Career Coach, Student Affairs Officer, School Psychologist", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly HUMSS)", "course": "College & Graduate: BS / AB in Psychology + Master's Degree in Guidance and Counseling (requires PRC board exam)"}, {"category": "Education and Training", "jobDescription": "Training Specialist: Designs and conducts workshops, onboarding programs, and skill-building courses for company employees or adults.", "career": "Corporate Trainer, Learning and Development (L&D) Specialist, Instructional Designer, TESDA Trainer", "strands": "Academic Track: Arts, Social Sciences, and Humanities or Business; TechPro Track: Any technical cluster", "course": "College / TESDA: BS Psychology, BSBA HR Management, BTVTEd, or TESDA Trainers Methodology (TM) Level I/II"}, {"category": "Education and Training", "jobDescription": "Special Education Teacher: Adapts lessons and uses specialized teaching methods to support students with physical, learning, or developmental disabilities.", "career": "SPED Teacher, Inclusive Education Specialist, Shadow Teacher, Intervention Specialist", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly HUMSS)", "course": "College: Bachelor of Special Needs Education (BSNEd) (requires PRC LET)"}, {"category": "Engineering", "jobDescription": "Mechanical Engineer: Designs, builds, tests, and maintains machines, engines, thermal devices, and mechanical manufacturing systems.", "career": "Licensed Mechanical Engineer, Plant Engineer, HVAC Design Engineer, Automotive Engineer", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College: BS in Mechanical Engineering (requires a PRC board exam)"}, {"category": "Engineering", "jobDescription": "Electrical Engineer: Designs, develops, and supervises the installation of electrical power generation, transmission, and distribution systems.", "career": "Licensed Electrical Engineer, Power Systems Engineer, Substation Engineer, Controls Engineer", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College: BS in Electrical Engineering (requires a PRC board exam)"}, {"category": "Engineering", "jobDescription": "Civil Engineer: Plans, designs, and oversees the construction and maintenance of infrastructure such as roads, bridges, buildings, and water systems.", "career": "Licensed Civil Engineer, Structural Engineer, Geotechnical Engineer, Transportation Engineer", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College: BS in Civil Engineering (requires a PRC board exam)"}, {"category": "Engineering", "jobDescription": "Chemical Engineer: Applies chemistry, biology, and physics to design processes that turn raw materials into fuel, medicines, food, and industrial products.", "career": "Licensed Chemical Engineer, Process Engineer, Quality Control Engineer, Environmental Engineer", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College: BS in Chemical Engineering (requires a PRC board exam)"}, {"category": "Engineering", "jobDescription": "Electronics Engineer: Designs, tests, and maintains electronic circuits, telecommunications networks, semiconductors, and broadcast systems.", "career": "Licensed Electronics Engineer (ECE), Network Engineer, RF Engineer, Semiconductor Engineer", "strands": "Academic Track: STEM; TechPro Track: Information and Communications Technology (Formerly STEM / TVL-ICT)", "course": "College: BS in Electronics Engineering (requires a PRC board exam)"}, {"category": "Engineering", "jobDescription": "Aerospace Engineer: Designs, tests, and oversees the manufacturing of aircraft, spacecraft, satellites, and propulsion systems.", "career": "Licensed Aeronautical Engineer, Aircraft Maintenance Engineer, Avionics Engineer, Flight Test Engineer", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College: BS in Aeronautical Engineering (requires a PRC board exam), BS in Aerospace Engineering"}, {"category": "Hospitality and Tourism", "jobDescription": "Hotel Manager: Oversees daily hotel operations, staff management, guest services, budgeting, and facility standards.", "career": "General Manager, Front Office Manager, Housekeeping Supervisor, Resort Manager", "strands": "TechPro Track: Hospitality and Tourism; Academic Track: Business and Entrepreneurship (Formerly TVL-HE / ABM)", "course": "College: BS in Hospitality Management (BSHM), BS HRM; TESDA: Front Office Services NC II, Housekeeping NC II"}, {"category": "Hospitality and Tourism", "jobDescription": "Chef: Plans menus, prepares meals, manages kitchen staff, and maintains food safety and quality standards in restaurants or hotels.", "career": "Executive Chef, Sous Chef, Pastry Chef, Culinary Instructor, Caterer", "strands": "TechPro Track: Hospitality and Tourism (Formerly TVL-HE: Cookery / Bread & Pastry)", "course": "College: BS in Culinary Management, BSHM; TESDA: Cookery NC II, Commercial Cooking NC III/IV, Bread and Pastry NC II"}, {"category": "Hospitality and Tourism", "jobDescription": "Tour Guide: Escorts travelers to tourist attractions, shares historical and cultural facts, and ensures group safety during trips.", "career": "Licensed Tour Guide, Eco-Tour Guide, Museum Guide, Tour Escort", "strands": "TechPro Track: Hospitality and Tourism; Academic Track: Arts, Social Sciences, and Humanities (Formerly TVL-HE / HUMSS)", "course": "College: BS in Tourism Management (BSTM); TESDA: Tour Guiding Services NC II (required for DOT accreditation)"}, {"category": "Hospitality and Tourism", "jobDescription": "Flight Attendant: Ensures passenger safety, comfort, and emergency readiness aboard commercial aircraft while providing in-flight hospitality.", "career": "Cabin Crew, Flight Purser, In-Flight Service Director, Ground Steward/Stewardess", "strands": "TechPro Track: Hospitality and Tourism; Academic Track: Arts, Social Sciences, and Humanities (Formerly TVL-HE / HUMSS)", "course": "College: BS in Tourism Management (BSTM), BS in Aviation Tourism, BSHM"}, {"category": "Hospitality and Tourism", "jobDescription": "Travel Agent: Plans itineraries, books flights, hotels, and tour packages, and assists clients with travel documents and visas.", "career": "Travel Consultant, Reservation Officer, Ticketing Agent, Corporate Travel Planner", "strands": "TechPro Track: Hospitality and Tourism; Academic Track: Business and Entrepreneurship (Formerly TVL-HE / ABM)", "course": "College: BS in Tourism Management (BSTM); TESDA: Travel Services NC II"}, {"category": "Hospitality and Tourism", "jobDescription": "Event Coordinator: Plans, organizes, and manages weddings, conferences, concerts, and corporate functions from budgeting to execution.", "career": "Event Planner, Wedding Coordinator, Banquet Manager, MICE Specialist", "strands": "TechPro Track: Hospitality and Tourism; Academic Track: Business and Entrepreneurship (Formerly TVL-HE / ABM)", "course": "College: BSHM, BSTM; TESDA: Events Management Services NC III"}, {"category": "Information Technology", "jobDescription": "Software Developer: Designs, writes, tests, and maintains computer programs, mobile apps, and enterprise software systems.", "career": "Full-Stack Developer, Mobile App Developer, Systems Engineer, Software Architect", "strands": "TechPro Track: Information and Communications Technology; Academic Track: STEM (Formerly TVL-ICT / STEM)", "course": "College: BS in Computer Science (BSCS), BS in Information Technology (BSIT), BS Software Engineering; TESDA: Programming NC III"}, {"category": "Information Technology", "jobDescription": "Web Developer: Builds, codes, and maintains websites and web applications, ensuring functionality, speed, and mobile responsiveness.", "career": "Front-End Developer, Back-End Developer, UI/UX Developer, WordPress Developer", "strands": "TechPro Track: Information and Communications Technology (Formerly TVL-ICT)", "course": "College: BSIT, BS in Entertainment and Multimedia Computing (BSEMC); TESDA: Web Development NC III"}, {"category": "Information Technology", "jobDescription": "Cybersecurity Analyst: Protects company networks, servers, and sensitive data from cyberattacks, hackers, and security breaches.", "career": "Information Security Analyst, Penetration Tester (Ethical Hacker), SOC Analyst, Security Architect", "strands": "TechPro Track: Information and Communications Technology; Academic Track: STEM (Formerly TVL-ICT / STEM)", "course": "College: BS in Cybersecurity, BSIT, BSCS"}, {"category": "Information Technology", "jobDescription": "IT Support Specialist: Troubleshoots computer hardware, software, and network issues while assisting users with technical problems.", "career": "Help Desk Technician, Technical Support Engineer, Desktop Support Specialist, IT Associate", "strands": "TechPro Track: Information and Communications Technology (Formerly TVL-ICT: CSS)", "course": "College: BSIT, Associate in Computer Technology (ACT); TESDA: Computer Systems Servicing (CSS) NC II"}, {"category": "Information Technology", "jobDescription": "Data Analyst: Collects, cleans, and interprets large datasets to identify business trends, create reports, and support decision-making.", "career": "Business Intelligence (BI) Analyst, Data Scientist, Operations Analyst, Market Research Analyst", "strands": "Academic Track: STEM or Business; TechPro Track: ICT (Formerly STEM / ABM / TVL-ICT)", "course": "College: BS in Data Science, BS Applied Mathematics, BS Statistics, BS Information Systems (BSIS)"}, {"category": "Information Technology", "jobDescription": "Network Administrator: Installs, configures, and maintains an organization's local area networks (LAN), wide area networks (WAN), and internet servers.", "career": "Systems Administrator, Network Engineer, Cloud Administrator, Infrastructure Specialist", "strands": "TechPro Track: Information and Communications Technology; Academic Track: STEM (Formerly TVL-ICT / STEM)", "course": "College: BSIT, BS in Computer Engineering (BSCpE); TESDA: Computer Systems Servicing (CSS) NC II"}, {"category": "Law and Public Safety", "jobDescription": "Lawyer: Advises and represents individuals, businesses, or government agencies in legal matters, court trials, and contract negotiations.", "career": "Litigation Lawyer, Corporate Lawyer, Public Prosecutor, Public Attorney, Judge", "strands": "Academic Track: Arts, Social Sciences, and Humanities or Business and Entrepreneurship (Formerly HUMSS / ABM)", "course": "College & Graduate: Pre-Law Bachelor's degree + Juris Doctor (JD) (requires Philippine Bar Exam)"}, {"category": "Law and Public Safety", "jobDescription": "Police Officer: Enforces laws, patrols communities, investigates crimes, and maintains public order and safety.", "career": "Patrol Officer, Criminal Investigator, Forensic Specialist, Police Commissioned Officer", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly HUMSS)", "course": "College: BS in Criminology (requires PRC Criminologist Licensure Exam), BS Public Safety (PNPA)"}, {"category": "Law and Public Safety", "jobDescription": "Firefighter: Responds to fire emergencies, rescues trapped individuals, extinguishes fires, and assists during natural disasters.", "career": "Fire Officer, Search and Rescue Specialist, Fire Investigator, Emergency Medical Responder", "strands": "Academic Track: Arts, Social Sciences, and Humanities or STEM; TechPro Track: Any technical cluster", "course": "College & Training: Any 4-year Bachelor's degree + CSC Eligibility / BFP Exam + Fire Basic Recruit Course"}, {"category": "Law and Public Safety", "jobDescription": "Paralegal: Assists lawyers by researching laws, drafting legal documents, organizing case files, and preparing evidence for trials.", "career": "Legal Assistant, Litigation Paralegal, Corporate Paralegal, Legal Researcher", "strands": "Academic Track: Arts, Social Sciences, and Humanities or Business and Entrepreneurship (Formerly HUMSS / ABM)", "course": "College: BS in Legal Management, AB in Political Science, BS in Criminology"}, {"category": "Law and Public Safety", "jobDescription": "Fire Safety Officer: Inspects buildings for fire hazards, enforces fire codes, conducts safety drills, and develops fire prevention plans.", "career": "Fire Safety Inspector, Occupational Safety and Health (OSH) Officer, Fire Marshal", "strands": "Academic Track: STEM or Arts, Social Sciences, and Humanities; TechPro Track: Construction and Building Technologies", "course": "College & Training: BS Criminology, BS Fire Protection and Life Safety, Engineering + BFP / DOLE BOSH Training"}, {"category": "Law and Public Safety", "jobDescription": "Emergency Dispatcher: Answers emergency calls, assesses urgent situations, and coordinates police, fire, or ambulance responses.", "career": "Emergency Telecommunicator, Disaster Risk Reduction (DRRM) Operator, Crisis Dispatcher", "strands": "Academic Track: Arts, Social Sciences, and Humanities; TechPro Track: ICT (Formerly HUMSS / TVL-ICT)", "course": "College & Training: AB Communication, BS Criminology, BS Disaster Risk Management + DRRM Training"}, {"category": "Manufacturing and Production", "jobDescription": "Production Manager: Plans, schedules, and supervises factory operations to ensure products are manufactured efficiently, safely, and on budget.", "career": "Plant Manager, Operations Manager, Manufacturing Engineer, Supply Chain Supervisor", "strands": "Academic Track: STEM or Business and Entrepreneurship (Formerly STEM / ABM)", "course": "College: BS in Industrial Engineering, BS Manufacturing Engineering, BSBA Operations Management"}, {"category": "Manufacturing and Production", "jobDescription": "Quality Control Inspector: Tests, measures, and inspects raw materials and finished goods to ensure they meet safety and quality standards.", "career": "QA/QC Analyst, Quality Assurance Specialist, Laboratory Technician, Compliance Inspector", "strands": "Academic Track: STEM; TechPro Track: Industrial Technologies (Formerly STEM / TVL-IA)", "course": "College: BS Industrial Engineering, BS Chemistry, BS Food Technology; TESDA: Quality Control courses"}, {"category": "Manufacturing and Production", "jobDescription": "Industrial Technician: Installs, troubleshoots, calibrates, and maintains automated factory machinery, sensors, and production line equipment.", "career": "Mechatronics Technician, Instrumentation Technician, Plant Maintenance Tech, Automation Specialist", "strands": "TechPro Track: Industrial Technologies; Academic Track: STEM (Formerly TVL-IA: Mechatronics / STEM)", "course": "College: BS Mechatronics Engineering, BS Industrial Technology; TESDA: Mechatronics Servicing NC II / NC III"}, {"category": "Manufacturing and Production", "jobDescription": "Machinist: Sets up and operates lathes, milling machines, and CNC equipment to cut and shape precision metal or plastic parts.", "career": "CNC Machinist, Tool and Die Maker, Lathe Operator, Precision Fabricator", "strands": "TechPro Track: Industrial Technologies (Formerly TVL-IA: Machining)", "course": "College: BS Mechanical Engineering, BS Industrial Technology; TESDA: Machining NC I-III, CNC Operation NC II/III"}, {"category": "Manufacturing and Production", "jobDescription": "Food Production Supervisor: Oversees food processing lines, manages workers, and enforces sanitation and food safety protocols in food plants.", "career": "Food Technologist, Production Line Leader, Food Safety Officer, Plant Supervisor", "strands": "TechPro Track: Agri-Fishery and Food Security or Hospitality; Academic Track: STEM (Formerly TVL-AFA / HE / STEM)", "course": "College: BS in Food Technology (requires a PRC board exam), BS Industrial Engineering; TESDA: Food Processing NC II/III"}, {"category": "Marketing and Communications", "jobDescription": "Marketing Manager: Plans and executes marketing strategies, campaigns, and budgets to promote products, grow brand awareness, and boost sales.", "career": "Brand Manager, Digital Marketing Manager, Product Marketing Manager, Growth Strategist", "strands": "Academic Track: Business and Entrepreneurship (Formerly ABM)", "course": "College: BSBA (Marketing Management), BS in Marketing, BS in Entrepreneurship"}, {"category": "Marketing and Communications", "jobDescription": "Public Relations Specialist: Manages a brand or organization's public image by writing press releases, handling media inquiries, and organizing publicity events.", "career": "PR Officer, Media Relations Manager, Publicity Specialist, Reputation Manager", "strands": "Academic Track: Arts, Social Sciences, and Humanities or Business (Formerly HUMSS / ABM)", "course": "College: AB in Communication, BA Journalism, BA Organizational Communication, BSBA Marketing Management"}, {"category": "Marketing and Communications", "jobDescription": "Market Researcher: Collects and analyzes consumer data, survey results, and competitor trends to help companies understand customer needs.", "career": "Consumer Insights Analyst, Research Specialist, Survey Statistician, Brand Strategist", "strands": "Academic Track: Business and Entrepreneurship or STEM (Formerly ABM / STEM)", "course": "College: BSBA Marketing Management, BS Statistics, BS Economics, BS Applied Mathematics"}, {"category": "Marketing and Communications", "jobDescription": "Advertising Specialist: Designs, writes, and manages promotional campaigns across social media, television, print, and digital ad platforms.", "career": "Copywriter, Media Buyer, Creative Strategist, Social Media Ad Specialist, Account Executive", "strands": "Academic Track: Business or Arts, Social Sciences, and Humanities; TechPro Track: Creative Arts (Formerly ABM / HUMSS / Arts)", "course": "College: BA Advertising and Public Relations, BFA Advertising Arts, BMMA, BSBA Marketing Management"}, {"category": "Marketing and Communications", "jobDescription": "Communications Officer: Creates internal newsletters, external announcements, social media content, and speeches to keep stakeholders informed.", "career": "Corporate Communications Specialist, Content Writer, Social Media Manager, Press Officer", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly HUMSS)", "course": "College: AB in Communication, BA Journalism, BA Broadcast Communication, BA English Language Studies"}, {"category": "Media and Journalism", "jobDescription": "Journalist: Researches, interviews sources, and writes accurate news stories for newspapers, online outlets, television, or radio.", "career": "News Reporter, Investigative Journalist, Columnist, News Anchor, Sports Writer", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly HUMSS)", "course": "College: BA in Journalism, AB in Communication, BA in Broadcast Communication"}, {"category": "Media and Journalism", "jobDescription": "Broadcast Producer: Plans, coordinates, and oversees television, radio, or podcast programs from script development to live airing.", "career": "TV/Radio Producer, Executive Producer, Showrunner, Podcast Producer", "strands": "Academic Track: Arts, Social Sciences, and Humanities; TechPro Track: Creative Arts (Formerly HUMSS / Arts & Design)", "course": "College: BA in Broadcast Communication, AB in Communication, BA in Film"}, {"category": "Media and Journalism", "jobDescription": "Video & Sound Editor: Cuts, arranges, and enhances raw video footage and audio tracks to create cohesive broadcasts, films, or digital content.", "career": "Video Editor, Sound Designer, Colorist, Post-Production Specialist", "strands": "TechPro Track: Creative Arts and Design Technologies or ICT (Formerly Arts & Design / TVL-ICT)", "course": "College: BA in Multimedia Arts (BMMA), BA in Film, AB in Communication; TESDA: Video Production courses"}, {"category": "Media and Journalism", "jobDescription": "Photojournalist: Captures compelling news photographs to document current events, social issues, and breaking stories for publications.", "career": "News Photographer, Documentary Photographer, Photo Editor, Visual Journalist", "strands": "Academic Track: Arts, Social Sciences, and Humanities; TechPro Track: Creative Arts (Formerly HUMSS / Arts & Design)", "course": "College: BA in Journalism, AB in Photography, BMMA; TESDA: Photography NC II"}, {"category": "Media and Journalism", "jobDescription": "Content Creator / Digital Media Specialist: Produces, manages, and publishes engaging articles, videos, and graphics across social media and web platforms.", "career": "Digital Content Producer, Social Media Editor, Multimedia Storyteller, Vlogger", "strands": "TechPro Track: Creative Arts; Academic Track: Arts, Social Sciences, and Humanities (Formerly Arts & Design / HUMSS)", "course": "College: AB in Communication, BA in Multimedia Arts (BMMA), BA in Digital Media"}, {"category": "Science and Research", "jobDescription": "Biologist: Studies living organisms, ecosystems, and cellular processes to advance medicine, agriculture, and environmental conservation.", "career": "Microbiologist, Marine Biologist, Wildlife Biologist, Geneticist, Ecologist", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College: BS in Biology, BS Microbiology, BS Marine Biology, BS Molecular Biology and Biotechnology"}, {"category": "Science and Research", "jobDescription": "Chemist: Analyzes chemical substances, develops new materials, and tests product safety in laboratories, pharmaceuticals, and manufacturing.", "career": "Licensed Chemist, Chemical Technician, Analytical Chemist, Forensic Chemist, Quality Control Chemist", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College: BS in Chemistry (requires a PRC board exam), BS in Biochemistry"}, {"category": "Science and Research", "jobDescription": "Physicist: Researches matter, energy, and fundamental forces to develop technologies in medical imaging, renewable energy, and electronics.", "career": "Medical Physicist, Applied Physicist, Astrophysicist, Materials Scientist, Research Physicist", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College: BS in Physics, BS in Applied Physics"}, {"category": "Science and Research", "jobDescription": "Environmental Scientist: Investigates pollution, climate change, and natural resource management to create sustainable environmental solutions.", "career": "Environmental Consultant, Climate Analyst, Conservation Scientist, Environmental Impact Assessor", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College: BS in Environmental Science, BS in Geology (requires a PRC board exam), BS in Meteorology"}, {"category": "Science and Research", "jobDescription": "Laboratory Researcher: Conducts experiments, collects samples, operates scientific instruments, and records findings for academic or clinical studies.", "career": "Research Associate, Clinical Research Coordinator, Science Research Specialist, Lab Technician", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College: BS Biology, BS Chemistry, BS Medical Technology (requires a PRC board exam), BS Public Health"}, {"category": "Social and Community Services", "jobDescription": "Social Worker: Assists individuals, families, and vulnerable communities in accessing welfare programs, crisis support, and social services.", "career": "Registered Social Worker (RSW), Case Manager, Child Welfare Specialist, Disaster Relief Coordinator", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly HUMSS)", "course": "College: BS in Social Work (requires a PRC board exam), BS in Community Development"}, {"category": "Social and Community Services", "jobDescription": "Psychologist: Assesses, diagnoses, and treats mental, emotional, and behavioral conditions through therapy and psychological testing.", "career": "Licensed Psychologist, Registered Psychometrician (RPm), Clinical Psychologist, Behavioral Therapist", "strands": "Academic Track: Arts, Social Sciences, and Humanities or STEM (Formerly HUMSS / STEM)", "course": "College & Graduate: BS/AB Psychology (PRC Psychometrician) + Master's Degree in Psychology (PRC Psychologist)"}, {"category": "Social and Community Services", "jobDescription": "Community Development Worker: Organizes grassroots programs, livelihood projects, and civic initiatives to empower local barangays and marginalized groups.", "career": "Community Organizer, NGO Project Officer, Extension Worker, Livelihood Coordinator", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly HUMSS)", "course": "College: BS in Community Development, AB in Sociology, AB in Development Studies"}, {"category": "Social and Community Services", "jobDescription": "Sociologist / Social Researcher: Studies human society, social behavior, and cultural trends to guide public policy and community programs.", "career": "Social Researcher, Policy Analyst, Demographer, Program Evaluator", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly HUMSS)", "course": "College: AB in Sociology, AB in Anthropology, AB in Political Science"}, {"category": "Social and Community Services", "jobDescription": "Human Services & Youth Counselor: Provides mentorship, rehabilitation support, and life-skills guidance for youth, elderly, or recovering individuals.", "career": "Youth Development Officer, Rehabilitation Counselor, Crisis Hotline Counselor, Family Support Specialist", "strands": "Academic Track: Arts, Social Sciences, and Humanities (Formerly HUMSS)", "course": "College: BS in Psychology, BS in Social Work, BS in Human Services"}, {"category": "Transportation and Logistics", "jobDescription": "Pilot: Operates commercial airplanes or helicopters to safely transport passengers and cargo across domestic and international routes.", "career": "Commercial Airline Pilot, First Officer, Cargo Pilot, Flight Instructor", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College & Flight School: BS in Air Transportation, BS in Aviation + CAAP Commercial Pilot License (CPL)"}, {"category": "Transportation and Logistics", "jobDescription": "Marine Officer / Seafarer: Navigates commercial ships or manages vessel engines and cargo operations across international maritime routes.", "career": "Ship Captain, Deck Officer, Marine Engineer, Chief Mate", "strands": "TechPro Track: Maritime; Academic Track: STEM (Formerly TVL-Maritime / STEM)", "course": "College: BS in Marine Transportation (BSMT), BS in Marine Engineering (BSMarE) (requires MARINA licensure)"}, {"category": "Transportation and Logistics", "jobDescription": "Supply Chain & Logistics Manager: Coordinates the purchasing, warehousing, inventory, and delivery of goods from suppliers to customers.", "career": "Supply Chain Analyst, Logistics Coordinator, Warehouse Manager, Procurement Officer", "strands": "Academic Track: Business and Entrepreneurship or STEM (Formerly ABM / STEM)", "course": "College: BS in Supply Chain Management, BS Industrial Engineering, BSBA Operations Management"}, {"category": "Transportation and Logistics", "jobDescription": "Air Traffic Controller: Monitors aircraft movements on radar and directs pilots during takeoffs, landings, and flights to prevent collisions.", "career": "Air Traffic Control Officer (ATCO), Flight Dispatcher, Aviation Operations Specialist", "strands": "Academic Track: STEM (Formerly STEM)", "course": "College & Training: BS Aviation Electronics Technology, BS Aeronautical Engineering + CAAP Air Traffic Services Training"}, {"category": "Transportation and Logistics", "jobDescription": "Customs Broker: Prepares import/export documentation, calculates customs duties, and clears international shipments through port authorities.", "career": "Licensed Customs Broker, Freight Forwarder, Import/Export Specialist, Tariff Consultant", "strands": "Academic Track: Business and Entrepreneurship (Formerly ABM)", "course": "College: BS in Customs Administration (requires a PRC board exam)"}];
+
+function makeCareerCard(career) {
+  const card = document.createElement("div");
+  card.className = "card career-card category-card";
+
+  const icon = document.createElement("div");
+  icon.className = "icon";
+  icon.textContent = career.icon;
+
+  const title = document.createElement("h3");
+  title.textContent = career.name;
+
+  const description = document.createElement("p");
+  description.textContent = career.description;
+
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.type = "button";
+  button.textContent = "View Careers ▼";
+  button.setAttribute("aria-expanded", "false");
+
+  const dropdown = document.createElement("div");
+  dropdown.className = "profession-dropdown";
+
+  const dropdownTitle = document.createElement("h4");
+  dropdownTitle.textContent = "Careers under " + career.name;
+
+  const list = document.createElement("ul");
+  const excelEntries = excelCareerData.filter(entry => entry.category === career.name);
+
+  // Excel occupations appear as clickable choices in the category dropdown.
+  if (excelEntries.length) {
+    excelEntries.forEach(entry => {
+      const item = document.createElement("li");
+      const jobButton = document.createElement("button");
+      jobButton.type = "button";
+      jobButton.className = "profession-link";
+      jobButton.textContent = entry.jobDescription.split(":")[0].trim();
+      jobButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        showCareerDetail(entry, career, card);
+      });
+      item.appendChild(jobButton);
+      list.appendChild(item);
+    });
+  } else {
+    career.jobs.forEach(job => {
+      const item = document.createElement("li");
+      const jobButton = document.createElement("button");
+      jobButton.type = "button";
+      jobButton.className = "profession-link";
+      jobButton.textContent = job;
+      jobButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        showBasicCareerDetail(job, career, card);
+      });
+      item.appendChild(jobButton);
+      list.appendChild(item);
+    });
+  }
+
+  dropdown.append(dropdownTitle, list);
+
+  function toggleDropdown() {
+    const expanded = card.classList.toggle("expanded");
+    button.setAttribute("aria-expanded", String(expanded));
+    button.textContent = expanded ? "Hide Careers ▲" : "View Careers ▼";
+  }
+
+  button.addEventListener("click", toggleDropdown);
+  card.append(icon, title, description, button, dropdown);
+  return card;
+}
+
+function prepareCareerDetailPanel(career, selectedCard) {
+  const panel = document.getElementById("careerDetailPanel");
+  panel.innerHTML = "";
+  panel.hidden = false;
+
+  document.querySelectorAll(".category-card").forEach(card => {
+    card.classList.remove("selected-category");
+  });
+  selectedCard.classList.add("selected-category");
+
+  const categoryHeading = document.createElement("h3");
+  categoryHeading.textContent = career.icon + " " + career.name;
+  panel.appendChild(categoryHeading);
+  return panel;
+}
+
+function addDetailLine(panel, label, value) {
+  const line = document.createElement("p");
+  const strong = document.createElement("span");
+  strong.className = "detail-label";
+  strong.textContent = label + " ";
+  line.append(strong, document.createTextNode(value || "Not specified in the Excel file."));
+  panel.appendChild(line);
+}
+
+function escapeCareerTabText(value) {
+  return String(value || "Not specified in the Excel file.")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+
+function openCareerInfoTab(career, jobTitle, details) {
+  const detailPage = document.getElementById("careerDetailPage");
+  const safe = escapeCareerTabText;
+  detailPage.innerHTML = `
+    <div class="career-detail-panel career-detail-page">
+      <button type="button" class="btn" id="backToCategories">← Back to Categories</button>
+      <p class="detail-category">${safe(career.icon + " " + career.name)}</p>
+      <h2>${safe(jobTitle)}</h2>
+      <p class="subtitle">Explore what this career involves and the education or training that may help you prepare.</p>
+      <div class="detail-grid">
+        ${details.map(detail => `
+          <article class="detail-item">
+            <h3>${safe(detail.label)}</h3>
+            <p>${safe(detail.value || "Not provided in the uploaded career list.")}</p>
+          </article>
+        `).join("")}
+      </div>
+      <p class="detail-note">Note: Course names and strand suggestions are based on the uploaded career spreadsheet. Requirements may vary by school, employer, and current Philippine regulations, so verify them with the college, TESDA, or relevant licensing agency.</p>
+      <button type="button" class="btn" id="backToCategoriesBottom">← Back to Categories</button>
+    </div>`;
+  document.getElementById("backToCategories").addEventListener("click", () => showPage("categories"));
+  document.getElementById("backToCategoriesBottom").addEventListener("click", () => showPage("categories"));
+  showPage("careerDetailPage");
+}
+
+function showCareerDetail(entry, career, selectedCard) {
+  const jobTitle = entry.jobDescription.split(":")[0].trim();
+  openCareerInfoTab(career, jobTitle, [
+    { label: "Job description", value: entry.jobDescription },
+    { label: "Related career paths", value: entry.career },
+    { label: "SHS strand / cluster", value: entry.strands },
+    { label: "College / TESDA course", value: entry.course }
+  ]);
+}
+
+function showBasicCareerDetail(job, career, selectedCard) {
+  openCareerInfoTab(career, job, [
+    {
+      label: "Career information",
+      value: "This career is listed in the original website. The supplied Excel file does not contain additional details for this category."
+    }
+  ]);
+}
+
+function getCareerGroup(name) {
+  const n = name.toLowerCase();
+  if (/business|finance|marketing|communications|hospitality|tourism/.test(n)) return "Business";
+  if (/arts|design|entertainment|media|journalism/.test(n)) return "Creative";
+  if (/education|training/.test(n)) return "Education";
+  if (/health|wellness/.test(n)) return "Health";
+  if (/science|research|technology|engineering|information technology|environment/.test(n)) return "Science & Technology";
+  if (/law|public safety|government|community|social/.test(n)) return "Public Service";
+  if (/agriculture|construction|manufacturing|production|transportation|distribution/.test(n)) return "Other";
+  return "Other";
+}
+
+let activeCareerFilter = "All";
+
+function renderCareerCategories() {
+  const container = document.getElementById("categoryGrid");
+  const searchInput = document.getElementById("careerSearch");
+  const message = document.getElementById("careerResultsMessage");
+  const query = (searchInput.value || "").trim().toLowerCase();
+
+  const filtered = careers.filter(career => {
+    const matchesFilter = activeCareerFilter === "All" || getCareerGroup(career.name) === activeCareerFilter;
+    const searchable = [career.name, career.description, ...(career.jobs || [])].join(" ").toLowerCase();
+    return matchesFilter && (!query || searchable.includes(query));
+  });
+
+  container.innerHTML = "";
+  filtered.forEach(career => container.appendChild(makeCareerCard(career)));
+
+  if (filtered.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No matching careers found. Try another keyword or choose a different category.";
+    container.appendChild(empty);
+    message.textContent = "No results";
+  } else {
+    message.textContent = "Showing " + filtered.length + " of " + careers.length + " career categories";
+  }
+}
+
+function displayCategoryGrid() {
+  renderCareerCategories();
+  document.getElementById("careerSearch").addEventListener("input", renderCareerCategories);
+  document.querySelectorAll("#careerFilters .filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCareerFilter = button.dataset.filter;
+      document.querySelectorAll("#careerFilters .filter-btn").forEach(item => item.classList.toggle("active", item === button));
+      renderCareerCategories();
+    });
+  });
+}
+
+document.getElementById("careerQuiz").addEventListener("submit", function(e) {
+ e.preventDefault();
+ const answers = new FormData(this);
+ const scores = {Arts:0, Science:0, Education:0, Business:0, Technology:0};
+ for(let i = 1; i <= 5; i++) { const answer = answers.get("q" + i); if(answer) scores[answer]++; }
+ const highest = Math.max(...Object.values(scores));
+ const winners = Object.keys(scores).filter(key => scores[key] === highest);
+ const recommendations = {
+  Arts:"Arts, Design, and Entertainment; Media and Journalism",
+  Science:"Science and Research; Environment and Sustainability",
+  Education:"Education and Training; Social and Community Services",
+  Business:"Business and Finance; Marketing and Communications",
+  Technology:"Information Technology; Engineering"
+ };
+ const resultText = winners.map(field => "<strong>" + field + "</strong>: " + recommendations[field]).join("<br><br>");
+ const result = document.getElementById("result");
+ result.style.display = "block";
+ result.innerHTML = "<h3>Your Career Assessment Results!</h3><p>Your answers suggest that you may be interested in:</p><br>" + resultText + "<br><br><p>Remember: This assessment provides general suggestions. Your interests and goals can change as you discover new opportunities.</p>";
+ result.scrollIntoView({behavior:"smooth"});
+});
+function clearResult() { document.getElementById("result").style.display = "none"; }
+function toggleFAQ(item) {
+ item.classList.toggle("open");
+ const symbol = item.querySelector(".faq-question span");
+ symbol.textContent = item.classList.contains("open") ? "−" : "+";
+}
+document.getElementById("contactForm").addEventListener("submit", async function(e) {
+ e.preventDefault();
+
+ const form = this;
+ const submitButton = document.getElementById("contactSubmitBtn");
+ const status = document.getElementById("contactStatus");
+
+ submitButton.disabled = true;
+ submitButton.textContent = "Sending...";
+ status.textContent = "";
+
+ try {
+  const response = await fetch("https://api.web3forms.com/submit", {
+   method: "POST",
+   body: new FormData(form)
+  });
+  const result = await response.json();
+
+  if (response.ok && result.success) {
+   status.textContent = "Thank you! Your message has been sent successfully.";
+   form.reset();
+  } else {
+   status.textContent = result.message || "Sorry, your message could not be sent. Please try again.";
+  }
+ } catch (error) {
+  status.textContent = "Something went wrong. Please check your internet connection and try again.";
+ } finally {
+  submitButton.disabled = false;
+  submitButton.textContent = "Submit Message";
+ }
+});
+
+// Display one section at a time, like separate pages.
+// Home includes the hero and the introductory cards.
+const homePageSections = ["home", "homeIntro"];
+const pageIds = ["home", "homeIntro", "categories", "careerDetailPage", "assessment", "guides", "about", "faq", "contact"];
+
+function showPage(pageId, updateAddress = true) {
+  if (!pageIds.includes(pageId)) pageId = "home";
+
+  document.querySelectorAll("section.page-section").forEach(section => {
+    const visible = pageId === "home"
+      ? homePageSections.includes(section.id)
+      : section.id === pageId;
+    section.classList.toggle("page-active", visible);
+    section.setAttribute("aria-hidden", String(!visible));
+  });
+
+  document.querySelectorAll("header nav a").forEach(link => {
+    const current = link.getAttribute("href") === "#" + (pageId === "careerDetailPage" ? "categories" : pageId);
+    link.classList.toggle("page-current", current);
+    if (current) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+
+  if (updateAddress) history.replaceState(null, "", "#" + pageId);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Navigation links and the Home/Explore buttons switch the visible page.
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", function(event) {
+    const target = this.getAttribute("href").slice(1);
+    if (pageIds.includes(target)) {
+      event.preventDefault();
+      showPage(target === "homeIntro" ? "home" : target);
+    }
+  });
+});
+
+// Restore the selected page if the visitor refreshes the website.
+const firstPage = window.location.hash.replace("#", "") || "home";
+showPage(firstPage, false);
+
+displayCategoryGrid();
+</script>
+</body>
+</html>
